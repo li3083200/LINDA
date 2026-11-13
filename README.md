@@ -48,8 +48,9 @@ Notes
 bash test/run_test.sh
 ```
 
-This simulates a small diploid genome with known indels and HiFi-like reads, runs LINDA and checks the markers
-against the simulated indels (about 1 min).
+This runs LINDA on the small simulated dataset in `test/data/` (a 600-kb diploid genome with 30 known indels and
+HiFi-like reads; see `test/data/README.md`) and checks the markers against the simulated indels (about 30 s).
+The expected output is in `test/expected/` (22 markers). `bash test/run_test.sh --new` simulates a new dataset.
 
 ## Usage
 

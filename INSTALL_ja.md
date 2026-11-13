@@ -63,7 +63,8 @@ export PATH="$HOME/tools/LINDA/bin:$PATH"
 cd ~/tools/LINDA
 bash test/run_test.sh
 ```
-最後に `TEST PASSED` と出れば準備完了（1分程度）。
+最後に `TEST PASSED` と出れば準備完了（30秒程度）。
+同梱のテストデータ（`test/data/`、作り込んだ小さなゲノムとHiFi風リード）を使う。正解の出力は `test/expected/`（22マーカー）。
 
 ## 手順8　入力ファイルを置く
 ```
