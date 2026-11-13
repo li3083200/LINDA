@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linda-indel"
+version = "1.0.0"
+description = "LINDA (Large INDel Analyzer): design PCR primer pairs for large indel markers from high-fidelity long reads"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [{name = "Tatsumi Netsu"}, {name = "Tomoaki Watanabe"}, {name = "Tokumasa Horiike"}, {name = "Hiroshi Fujii"}]
+
+[project.scripts]
+linda = "linda.cli:main"
+
+[tool.setuptools]
+packages = ["linda"]

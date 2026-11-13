@@ -1,0 +1,133 @@
+# LINDA (Large INDel Analyzer)
+
+LINDA designs PCR primer pairs for **large insertion/deletion (indel) markers** from high-fidelity long reads
+(e.g., PacBio HiFi). It maps the reads to a reference genome, calls indels of a chosen size range, designs a
+primer pair flanking each indel, and keeps only primer pairs that are predicted to amplify **a single locus in
+every evaluation genome**. The resulting markers can be genotyped by PCR and agarose gel electrophoresis alone.
+
+LINDA was developed for cultivar identification in citrus (pummelo, *Citrus maxima*) and can be applied to any
+diploid organism for which a reference genome and long reads are available.
+
+## Workflow
+
+| Step | Program | What is done |
+|---|---|---|
+| 1. Mapping | minimap2, SAMtools | reads are mapped (`-x map-hifi`); only primary alignments with MAPQ ≥ `-q` and without supplementary/split alignments are kept, so that primers are not designed in repeats |
+| 2. Indel detection | Sniffles2 | insertions and deletions of `-s`–`-l` bp supported by ≥ `-c` reads (FILTER = PASS) are selected; `--ref-longer-only` keeps only indels at which the reference carries the longer allele |
+| 3. Primer design | Primer3 | a reference segment of `-a` bp centred on each indel is given to Primer3; the pair of rank `-d` is adopted if each primer has a G or C within its five 3′-terminal nucleotides |
+| 4. Evaluation | MFEprimer 3 | each pair is checked against the reference and the evaluation genomes (`-e`): no hairpin or primer dimer, exactly one amplicon in every genome; each genome is assigned to the longer (A) or shorter (B) allele from its predicted amplicon size, and pairs are rejected if genomes with the same allele differ by > `-b` bp |
+
+## Installation
+
+Linux or macOS. Using conda (recommended):
+
+```bash
+git clone https://github.com/li3083200/LINDA.git
+cd LINDA
+conda env create -f environment.yml
+conda activate linda
+./install_mfeprimer.sh            # downloads MFEprimer 3.2.7 into ./bin
+export PATH="$(pwd)/bin:$PATH"
+python3 linda.py --version
+```
+
+Optionally, `pip install .` installs the `linda` command.
+
+Required programs (versions used for testing): Python 3.8+ (3.13), minimap2 (2.26), SAMtools ≥ 1.12 (1.19),
+Sniffles2 (2.6.3), Primer3 (2.6.1), MFEprimer (3.2.7). No additional Python package is needed.
+
+## Quick test
+
+```bash
+bash test/run_test.sh
+```
+
+This simulates a small diploid genome with known indels and HiFi-like reads, runs LINDA and checks the markers
+against the simulated indels (about 1 min).
+
+## Usage
+
+```bash
+python3 linda.py -g reference.fa -r hifi_reads.fastq.gz \
+    -e genome2.fa genome3.fa -o out_dir -k sample1 -t 16
+```
+
+- `-g` reference genome used for mapping (it is always also used as the first evaluation genome)
+- `-r` long reads (FASTQ/FASTA, gzip allowed; several files allowed)
+- `-e` other genomes for primer evaluation (e.g., assemblies of the sequenced cultivar and of other cultivars)
+
+An existing BAM (`--bam`) or Sniffles2 VCF (`--vcf`) can be given instead of reads. Finished steps are skipped
+when the command is rerun with the same output directory (`--force` to redo).
+
+### Main options
+
+| Option | Default | Description |
+|---|---|---|
+| `-x/--preset` | map-hifi | minimap2 preset |
+| `-q/--min-mapq` | 60 | minimum mapping quality |
+| `-s/--min-len`, `-l/--max-len` | 150, 350 | indel length range (bp) |
+| `-c/--min-support` | 5 | minimum number of supporting reads |
+| `--ref-longer-only` | off | only indels at which the reference carries the longer allele |
+| `-a/--template-len` | 700 | reference segment given to Primer3 (bp) |
+| `--margin` | 10 | minimum distance between a primer and the indel (bp) |
+| `-n/--primer-len` | 20-30 | primer length, `N` or `MIN-MAX` (nt) |
+| `-d/--primer-rank` | 1 | rank (1–5) of the Primer3 pair adopted |
+| `--no-gc-clamp` | – | do not require G/C in the five 3′-terminal nucleotides |
+| `-b/--max-size-diff` | 3 | maximum amplicon size difference among genomes with the same allele (bp) |
+| `--mfe-kvalue`, `--mfe-mismatch`, `--mfe-tm`, `--mfe-max-size` | 9, 0, 30, 5000 | MFEprimer `-k`, `--misMatch`, `-t`, `-S` |
+
+Run `python3 linda.py -h` for all options.
+
+## Output
+
+| File | Content |
+|---|---|
+| `<name>.markers.tsv` | candidate markers that passed all filters |
+| `<name>.all_candidates.tsv` | every selected indel with its primer pair, MFEprimer results and `STATUS` (reason for rejection) |
+| `<name>.indels.tsv` | indels selected from the VCF |
+| `<name>.summary.json` | program versions, parameters, counts per status and run time |
+| `<name>.sorted.bam`, `<name>.sniffles.vcf` | intermediate files |
+| `<name>.log` | log |
+
+Columns of `markers.tsv`: Sniffles2 fields (`SV_ID`, `CHROM`, `POS`, `SVTYPE`, `SVLEN`, `FILTER`, `SUPPORT`,
+`GT`, `DR`, `DV`); `REF_ALLELE` (whether the reference carries the longer or shorter allele); primers and their
+positions (`F_PRIMER`, `R_PRIMER`, `F_START`, `R_END`, 1-based), Tm; `REF_AMPLICON`, the predicted sizes of the
+longer (`PRED_A`) and shorter (`PRED_B`) alleles; for each evaluation genome the predicted amplicon size and allele
+(`<genome>:SIZE`, `<genome>:ALLELE`); and the number of genomes with each allele.
+
+**Choosing markers for PCR.** Markers whose alleles differ among the evaluation genomes (`N_GENOMES_A` and
+`N_GENOMES_B` both > 0) are polymorphic among those genomes. In our evaluation, candidates at which the
+reference carries the longer allele (deletions in the reads) were more often successful than the reverse.
+A size difference of ≥ 100 bp is easy to resolve on a 2% agarose gel.
+
+## Citation
+
+Netsu, T., T. Watanabe, T. Horiike, K. Shirasawa, S. Isobe, T. Shimada and H. Fujii. LINDA (Large INDel Analyzer):
+a program for designing PCR-based large insertion/deletion markers from high-fidelity long reads.
+*The Horticulture Journal* (submitted). Software DOI: see the Zenodo badge / `CITATION.cff`.
+
+Please also cite minimap2, SAMtools, Sniffles2, Primer3 and MFEprimer.
+
+## History
+
+LINDA was written by Tatsumi Netsu at Shizuoka University in 2022 (development versions 0.1 and 0.2) and
+revised until 2026. Version 1.0.0 reimplements the algorithm as a Python package; the last original scripts are
+kept in `legacy/`. See `CHANGELOG.md`.
+
+## License
+
+MIT License (see `LICENSE`).
+
+---
+
+## 日本語の簡単な説明
+
+LINDAは、PacBio HiFiなどの高精度ロングリードから、100 bpを超える大きな挿入・欠失（インデル）を検出し、
+PCRとアガロースゲル電気泳動だけで判定できるマーカーのプライマー対を設計するプログラムです。
+
+1. `conda env create -f environment.yml` と `./install_mfeprimer.sh` で必要なプログラムを入れる
+2. `bash test/run_test.sh` で動作確認
+3. `python3 linda.py -g リファレンス.fa -r リード.fastq.gz -e 評価用ゲノム.fa ... -o 出力フォルダ -t スレッド数`
+
+結果は `出力フォルダ/linda.markers.tsv` に出ます。不採用になった候補とその理由は `linda.all_candidates.tsv` の
+`STATUS` 列で確認できます。

@@ -1,0 +1,13 @@
+{
+  "title": "LINDA (Large INDel Analyzer): a program for designing PCR-based large insertion/deletion markers from high-fidelity long reads",
+  "description": "LINDA maps long reads (e.g., PacBio HiFi) to a reference genome, calls large insertions/deletions with Sniffles2, designs flanking PCR primers with Primer3 and retains primer pairs that MFEprimer predicts to amplify a single locus in every evaluation genome.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {"name": "Netsu, Tatsumi", "affiliation": "Shizuoka University"},
+    {"name": "Watanabe, Tomoaki", "affiliation": "National Agriculture and Food Research Organization (NARO)"},
+    {"name": "Horiike, Tokumasa", "affiliation": "Shizuoka University"},
+    {"name": "Fujii, Hiroshi", "affiliation": "Shizuoka University"}
+  ],
+  "keywords": ["indel marker", "long reads", "PacBio HiFi", "primer design", "structural variant", "cultivar identification", "citrus"]
+}
