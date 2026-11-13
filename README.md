@@ -33,8 +33,14 @@ python3 linda.py --version
 
 Optionally, `pip install .` installs the `linda` command.
 
-Required programs (versions used for testing): Python 3.8+ (3.13), minimap2 (2.26), SAMtools ≥ 1.12 (1.19),
-Sniffles2 (2.6.3), Primer3 (2.6.1), MFEprimer (3.2.7). No additional Python package is needed.
+Required programs (versions used for testing): Python 3.11, minimap2 2.26/2.31, SAMtools ≥ 1.12 (1.19/1.25),
+Sniffles 2.6.3, Primer3 2.6.1, MFEprimer 3.2.7. No additional Python package is needed.
+
+Notes
+- **Sniffles 2.6.3 is pinned.** Sniffles 2.8.1 returned no calls on the test data, and Sniffles 2.3 fails on
+  Python ≥ 3.12; LINDA stops with an error message if the VCF contains no record.
+- **macOS (Apple Silicon or Intel):** the conda environment is created natively. MFEprimer is distributed only as an
+  Intel binary, which runs on Apple Silicon through Rosetta 2 (`softwareupdate --install-rosetta` if needed).
 
 ## Quick test
 

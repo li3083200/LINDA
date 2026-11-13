@@ -3,10 +3,9 @@ channels:
   - conda-forge
   - bioconda
 dependencies:
-  - python>=3.8
+  - python=3.11
   - minimap2>=2.24
   - samtools>=1.12
-  - sniffles>=2.2
+  - sniffles=2.6.3   # 2.8.x returned no calls on the test data; see README
   - primer3>=2.4
-  - pip
 # MFEprimer 3 is a single binary; install it with ./install_mfeprimer.sh (see README)

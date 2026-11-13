@@ -51,7 +51,7 @@ def design_primers(a, out, indels):
                     f"PRIMER_NUM_RETURN={max(5, a.primer_rank)}\nPRIMER_EXPLAIN_FLAG=1\n=\n")
     if True:  # Primer3 is fast; always rerun so that changed options take effect
         log.info("design: Primer3 on %d templates (%d bp, primers %d-%d nt)", len(meta), a.template_len, pmin, pmax)
-        run(f"primer3_core < '{p3in}' > '{p3out}'")
+        run(f"primer3_core --output='{p3out}' '{p3in}'")
     k = a.primer_rank - 1
     rec = {}
     with open(p3out) as f:

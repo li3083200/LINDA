@@ -13,6 +13,12 @@ def call_svs(a, out, bam):
         log.info("call: Sniffles2")
         run(f"sniffles --input '{bam}' --vcf '{vcf}' --reference '{a.reference}' "
             f"--threads {a.threads} --allow-overwrite > '{os.path.join(out, a.name + '.sniffles.log')}' 2>&1")
+        slog = open(os.path.join(out, a.name + ".sniffles.log"), errors="replace").read()
+        if "Traceback" in slog or "Error" in slog.split("\n")[-3:-1]:
+            if os.path.exists(vcf):
+                os.rename(vcf, vcf + ".failed")
+            raise SystemExit(f"ERROR: Sniffles failed; see {a.name}.sniffles.log "
+                             "(Sniffles 2.3 does not run on Python 3.12 or later; use the conda environment in environment.yml)")
     return vcf
 
 
@@ -59,6 +65,9 @@ def select_indels(a, out, vcf):
             rows.append({"SV_ID": c[2], "CHROM": c[0], "POS": int(c[1]), "SVTYPE": svtype, "SVLEN": svlen,
                          "FILTER": c[6], "SUPPORT": support, "GT": fmt.get("GT", ""), "DR": fmt.get("DR", ""),
                          "DV": fmt.get("DV", ""), "REF_ALLELE": "longer" if svtype == "DEL" else "shorter"})
+    if n_all == 0:
+        raise SystemExit(f"ERROR: the VCF {vcf} contains no SV records. Check the Sniffles log and the BAM "
+                         "(Sniffles 2.6.3 is recommended; Sniffles 2.8 returned no calls in our tests).")
     with open(tsv, "w", newline="") as f:
         w = csv.DictWriter(f, COLS, delimiter="\t"); w.writeheader(); w.writerows(rows)
     log.info("call: %d SV records; %d indels kept (%s, %d-%d bp, support >= %d%s)", n_all, n_keep,
