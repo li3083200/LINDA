@@ -26,7 +26,7 @@ def need(*tools):
 
 def tool_version(cmd):
     try:
-        p = subprocess.run(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=60)
+        p = subprocess.run(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace", timeout=60)
         return p.stdout.strip().splitlines()[0] if p.stdout.strip() else "?"
     except Exception:
         return "?"

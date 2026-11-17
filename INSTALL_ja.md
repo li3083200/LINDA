@@ -100,7 +100,8 @@ out_tosa/
 ├── tosa.markers.tsv         合格したマーカー候補
 ├── tosa.all_candidates.tsv  全候補と不採用の理由（STATUS列）
 ├── tosa.indels.tsv          選んだインデル
-├── tosa.summary.json        プログラムの版・条件・件数・実行時間
+├── tosa.summary.json        プログラムの版・条件・件数・実行時間（JSON）
+├── run_info.log             実行記録（作者・版、成功/失敗、時刻、計算機、各ソフトの版、条件、入出力、結果）
 ├── tosa.log                 実行ログ
 ├── tosa.sorted.bam(.bai)    マッピング結果
 ├── tosa.sniffles.vcf        Snifflesの結果
@@ -110,6 +111,9 @@ out_tosa/
 STATUS：PASS（合格）、not_single_amplicon（どれかのゲノムで増幅が1か所でない）、hairpin_or_dimer、
 no_GC_in_3prime_5nt（3′末端5塩基にG/Cがない）、size_differs_within_allele（同じアレルのゲノム間で3 bp超の差）、
 indel_too_long_for_template（700 bpにプライマーが置けない）
+
+## プログラムの情報
+`python3 ~/tools/LINDA/linda.py --version` で、作者・版・日付・連絡先・版の履歴が表示される。
 
 ## うまくいかないとき
 - 手順5で止まる（古いAnaconda／Miniconda）：`conda update -n base conda` のあと再実行。だめならMiniforgeを入れる

@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (2026-11)
+## 1.0.0 (2026-11-17)
 First public release. The pipeline was reimplemented as a Python package (`linda/`) following the
 algorithm described in Netsu et al. (submitted):
 - minimap2 mapping with MAPQ and unique-alignment filtering (no secondary, supplementary or split reads);
@@ -9,6 +9,9 @@ algorithm described in Netsu et al. (submitted):
 - Primer3 design on a reference segment of `-a` bp centred on each indel, with a 3′ G/C check;
 - MFEprimer evaluation against several genomes in one run: no hairpin or dimer, exactly one amplicon per genome,
   allele assignment from the predicted sizes and the same-allele size filter (`-b`);
+- program information (authors, version, date, contact, version history) in `linda/__init__.py`, shown by `--version`,
+  at the start of each run and in `run_info.log`;
+- `run_info.log`: a plain-text record of each run (status, times, computer, software versions, parameters, inputs, outputs);
 - output tables of all candidates (with the reason for rejection) and of passing markers, a JSON summary with
   program versions, parameters and run time; resumable runs; simulated test dataset.
 

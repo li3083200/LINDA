@@ -92,7 +92,8 @@ Run `python3 linda.py -h` for all options.
 | `<name>.markers.tsv` | candidate markers that passed all filters |
 | `<name>.all_candidates.tsv` | every selected indel with its primer pair, MFEprimer results and `STATUS` (reason for rejection) |
 | `<name>.indels.tsv` | indels selected from the VCF |
-| `<name>.summary.json` | program versions, parameters, counts per status and run time |
+| `<name>.summary.json` | program versions, parameters, counts per status and run time (JSON) |
+| `run_info.log` | human-readable record of the run: program information (version, authors), status (COMPLETED/FAILED and the error), start/end time, computer (OS, CPUs, memory, Python, conda environment), versions and paths of all programs, parameters, input files (size, date), result counts, output files and version history |
 | `<name>.sorted.bam`, `<name>.sniffles.vcf` | intermediate files |
 | `<name>.log` | log |
 
@@ -117,9 +118,15 @@ Please also cite minimap2, SAMtools, Sniffles2, Primer3 and MFEprimer.
 
 ## History
 
+Run `python3 linda.py --version` to show the program information and version history.
+
 LINDA was written by Tatsumi Netsu at Shizuoka University in 2022 (development versions 0.1 and 0.2) and
 revised until 2026. Version 1.0.0 reimplements the algorithm as a Python package; the last original scripts are
 kept in `legacy/`. See `CHANGELOG.md`.
+
+## Authors
+
+Tatsumi NETSU and Hiroshi FUJII, Shizuoka University, Japan. Contact: see `linda/__init__.py`.
 
 ## License
 

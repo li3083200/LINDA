@@ -1,6 +1,7 @@
 """Command-line interface of LINDA."""
-import argparse, json, os, sys, time
-from . import __version__
+import argparse, datetime, json, os, sys, time
+from . import __version__, __date__, about
+from . import runinfo
 from .util import log, setup_logging, need, tool_version
 from .mapping import map_reads
 from .svcall import call_svs, select_indels
@@ -9,11 +10,23 @@ from .evaluate import evaluate
 from .report import report
 
 
+class _About(argparse.Action):
+    """-V/--version: print program information and version history without re-wrapping."""
+    def __call__(self, parser, namespace, values, option_string=None):
+        from . import HISTORY
+        print(about())
+        print("\nVersion history:")
+        for v, d, who, txt in HISTORY:
+            print(f"  {v:7s} {d:10s} {who}: {txt}")
+        parser.exit()
+
+
 def build_parser():
     p = argparse.ArgumentParser(
         prog="linda",
-        description="LINDA (Large INDel Analyzer) v%s: design PCR primer pairs for large "
-                    "insertion/deletion markers from high-fidelity long reads." % __version__,
+        description="LINDA (Large INDel Analyzer) v%s (%s): design PCR primer pairs for large "
+                    "insertion/deletion markers from high-fidelity long reads. "
+                    "Tatsumi NETSU and Hiroshi FUJII, Shizuoka University." % (__version__, __date__),
         formatter_class=argparse.ArgumentDefaultsHelpFormatter)
     g = p.add_argument_group("input/output")
     g.add_argument("-g", "--reference", required=True, help="reference genome (FASTA) for mapping")
@@ -53,7 +66,7 @@ def build_parser():
     v.add_argument("--mfe-batch", type=int, default=50, help="primer pairs per MFEprimer run")
     p.add_argument("--force", action="store_true", help="redo steps whose output files already exist")
     p.add_argument("--verbose", action="store_true")
-    p.add_argument("-V", "--version", action="version", version=f"LINDA {__version__}")
+    p.add_argument("-V", "--version", action=_About, nargs=0, help="show program information and version history, then exit")
     return p
 
 
@@ -65,8 +78,37 @@ def main(argv=None):
         sys.exit("ERROR: --min-len is larger than --max-len")
     os.makedirs(a.outdir, exist_ok=True)
     setup_logging(os.path.join(a.outdir, f"{a.name}.log"), a.verbose)
+    start = datetime.datetime.now()
+    state = {"versions": {}, "summary": None}
+    status, err = "FAILED", None
+    try:
+        _run(a, state)
+        status = "COMPLETED"
+    except SystemExit as e:
+        err = e.code if e.code not in (None, 0) else None
+        status = "COMPLETED" if err is None else "FAILED"
+        raise
+    except BaseException as e:
+        err = f"{type(e).__name__}: {e}"
+        raise
+    finally:
+        info = os.path.join(a.outdir, "run_info.log")
+        try:
+            runinfo.write(info, a, start, datetime.datetime.now(), status, state["versions"], state["summary"], err)
+            log.info("run information: %s", info)
+        except Exception as e:  # never hide the real error because of the log
+            log.warning("could not write %s: %s", info, e)
+
+
+def _run(a, state):
     t0 = time.time()
-    log.info("LINDA %s: %s", __version__, " ".join(sys.argv))
+    for line in about().splitlines():
+        log.info(line)
+    log.info("command: %s", " ".join(sys.argv))
+    missing = [f for f in [a.reference] + (a.reads or []) + [a.bam, a.vcf] + a.eval_genomes
+               if f and not os.path.isfile(f)]
+    if missing:
+        sys.exit("ERROR: input file(s) not found: " + ", ".join(missing))
     need("samtools", "primer3_core", "mfeprimer")
     if not a.vcf:
         need("sniffles")
@@ -78,6 +120,7 @@ def main(argv=None):
                 "sniffles": tool_version("sniffles --version") if not a.vcf else "not run",
                 "primer3": tool_version("primer3_core --about"),
                 "mfeprimer": tool_version("mfeprimer version")}
+    state["versions"] = versions
     for k, v in versions.items():
         log.info("version %s: %s", k, v)
     genomes = [os.path.abspath(a.reference)] + [os.path.abspath(g) for g in a.eval_genomes
@@ -95,11 +138,14 @@ def main(argv=None):
     evals = evaluate(a, a.outdir, designed, genomes)
     counts, n_pass, fall, fpass = report(a, a.outdir, indels, designed, evals, genomes)
     el = time.time() - t0
-    summary = {"version": versions, "parameters": {k: v for k, v in vars(a).items()},
+    summary = {"program": {"name": "LINDA", "version": __version__, "date": __date__,
+                           "authors": "Tatsumi NETSU and Hiroshi FUJII", "affiliation": "Shizuoka University"},
+               "version": versions, "parameters": {k: v for k, v in vars(a).items()},
                "evaluation_genomes": genomes, "n_sv_records": n_sv, "n_indels_selected": len(indels),
                "status_counts": counts, "n_markers": n_pass, "elapsed_seconds": round(el, 1)}
     with open(os.path.join(a.outdir, f"{a.name}.summary.json"), "w") as f:
         json.dump(summary, f, indent=2, default=str)
+    state["summary"] = summary
     log.info("result: %s", ", ".join(f"{k} {v}" for k, v in sorted(counts.items(), key=lambda x: -x[1])))
     log.info("done: %d candidate markers -> %s (all candidates: %s); %.1f min", n_pass, fpass, fall, el / 60)
 
