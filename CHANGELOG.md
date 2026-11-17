@@ -11,7 +11,7 @@ algorithm described in Netsu et al. (submitted):
   allele assignment from the predicted sizes and the same-allele size filter (`-b`);
 - program information (authors, version, date, contact, version history) in `linda/__init__.py`, shown by `--version`,
   at the start of each run and in `run_info.log`;
-- `run_info.log`: a plain-text record of each run (status, times, computer, software versions, parameters, inputs, outputs);
+- `<YYYYMMDD_HHMMSS>_run_info.log`: a plain-text record of each run (status, times, computer, software versions, parameters, inputs, outputs);
 - output tables of all candidates (with the reason for rejection) and of passing markers, a JSON summary with
   program versions, parameters and run time; resumable runs; simulated test dataset.
 

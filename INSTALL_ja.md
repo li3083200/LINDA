@@ -101,7 +101,7 @@ out_tosa/
 ├── tosa.all_candidates.tsv  全候補と不採用の理由（STATUS列）
 ├── tosa.indels.tsv          選んだインデル
 ├── tosa.summary.json        プログラムの版・条件・件数・実行時間（JSON）
-├── run_info.log             実行記録（作者・版、成功/失敗、時刻、計算機、各ソフトの版、条件、入出力、結果）
+├── 20261117_140741_run_info.log  実行記録（実行開始時刻の名前で毎回1つ）（作者・版、成功/失敗、時刻、計算機、各ソフトの版、条件、入出力、結果）
 ├── tosa.log                 実行ログ
 ├── tosa.sorted.bam(.bai)    マッピング結果
 ├── tosa.sniffles.vcf        Snifflesの結果

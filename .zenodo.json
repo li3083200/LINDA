@@ -5,8 +5,6 @@
   "license": "MIT",
   "creators": [
     {"name": "Netsu, Tatsumi", "affiliation": "Shizuoka University"},
-    {"name": "Watanabe, Tomoaki", "affiliation": "National Agriculture and Food Research Organization (NARO)"},
-    {"name": "Horiike, Tokumasa", "affiliation": "Shizuoka University"},
     {"name": "Fujii, Hiroshi", "affiliation": "Shizuoka University"}
   ],
   "keywords": ["indel marker", "long reads", "PacBio HiFi", "primer design", "structural variant", "cultivar identification", "citrus"]

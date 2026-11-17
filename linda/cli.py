@@ -92,7 +92,7 @@ def main(argv=None):
         err = f"{type(e).__name__}: {e}"
         raise
     finally:
-        info = os.path.join(a.outdir, "run_info.log")
+        info = os.path.join(a.outdir, f"{start:%Y%m%d_%H%M%S}_run_info.log")
         try:
             runinfo.write(info, a, start, datetime.datetime.now(), status, state["versions"], state["summary"], err)
             log.info("run information: %s", info)

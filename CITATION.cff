@@ -9,16 +9,11 @@ date-released: "2026-11-30"
 authors:
   - family-names: Netsu
     given-names: Tatsumi
-    affiliation: "Faculty of Agriculture, Shizuoka University"
-  - family-names: Watanabe
-    given-names: Tomoaki
-    affiliation: "Institute of Fruit Tree and Tea Science, NARO"
-  - family-names: Horiike
-    given-names: Tokumasa
-    affiliation: "Faculty of Agriculture, Shizuoka University"
+    affiliation: "Shizuoka University"
   - family-names: Fujii
     given-names: Hiroshi
-    affiliation: "Faculty of Agriculture, Shizuoka University"
+    affiliation: "Shizuoka University"
+    email: linda.20250603@gmail.com
 preferred-citation:
   type: article
   title: "LINDA (Large INDel Analyzer): A Program for Designing PCR-based Large Insertion/Deletion Markers from High-fidelity Long Reads"

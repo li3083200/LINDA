@@ -93,7 +93,7 @@ Run `python3 linda.py -h` for all options.
 | `<name>.all_candidates.tsv` | every selected indel with its primer pair, MFEprimer results and `STATUS` (reason for rejection) |
 | `<name>.indels.tsv` | indels selected from the VCF |
 | `<name>.summary.json` | program versions, parameters, counts per status and run time (JSON) |
-| `run_info.log` | human-readable record of the run: program information (version, authors), status (COMPLETED/FAILED and the error), start/end time, computer (OS, CPUs, memory, Python, conda environment), versions and paths of all programs, parameters, input files (size, date), result counts, output files and version history |
+| `<YYYYMMDD_HHMMSS>_run_info.log` | human-readable record (one file per run, named by the start time) of the run: program information (version, authors), status (COMPLETED/FAILED and the error), start/end time, computer (OS, CPUs, memory, Python, conda environment), versions and paths of all programs, parameters, input files (size, date), result counts, output files and version history |
 | `<name>.sorted.bam`, `<name>.sniffles.vcf` | intermediate files |
 | `<name>.log` | log |
 
@@ -126,7 +126,7 @@ kept in `legacy/`. See `CHANGELOG.md`.
 
 ## Authors
 
-Tatsumi NETSU and Hiroshi FUJII, Shizuoka University, Japan. Contact: see `linda/__init__.py`.
+Tatsumi NETSU and Hiroshi FUJII, Shizuoka University, Japan. Contact: linda.20250603@gmail.com
 
 ## License
 

@@ -8,11 +8,11 @@ whenever the program is changed.
 
 __program__ = "LINDA (Large INDel Analyzer)"
 __version__ = "1.0.0"
-__date__ = "2026-11-17"                      # date of this version
+__date__ = "2026-11-17"                      # date of this version: set to the public release date on GitHub
 __created__ = "2022"                          # first version written
 __author__ = "Tatsumi NETSU and Hiroshi FUJII"
 __affiliation__ = "Shizuoka University, Japan"
-__email__ = "GMAIL_ADDRESS_TO_BE_FILLED"      # GitHub-registered address of the maintainer
+__email__ = "linda.20250603@gmail.com"       # GitHub-registered address of the maintainer
 __maintainer__ = "Hiroshi FUJII"
 __license__ = "MIT"
 __url__ = "https://github.com/li3083200/LINDA"
