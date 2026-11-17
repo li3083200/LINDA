@@ -19,5 +19,6 @@ python3 linda.py -g test/data/ref.fa -r test/data/reads.fq.gz \
 python3 test/check_test.py test/data/truth.tsv test_out/example.markers.tsv
 ```
 
-Expected result: 22 markers (`test/expected/example.markers.tsv`); the other 8 candidates are rejected
-(`not_single_amplicon` 4, `no_GC_in_3prime_5nt` 3, `hairpin_or_dimer` 1; see `test/expected/example.all_candidates.tsv`).
+Expected result: 25 markers (`test/expected/example.markers.tsv`), of which 22 are amplified in all three genomes
+(`test/expected/example.markers_all_genomes.tsv`); the other 5 candidates are rejected (`no_GC_in_3prime_5nt` 3,
+`hairpin_or_dimer` 1, `not_single_amplicon` 1; see `test/expected/example.all_candidates.tsv`).

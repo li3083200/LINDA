@@ -25,7 +25,8 @@ __citation__ = ("Netsu, T. et al. LINDA (Large INDel Analyzer): a program for de
 HISTORY = [
     ("1.0.0", "2026-11-17", "T. NETSU, H. FUJII",
      "First public release. Pipeline reimplemented as a Python package following the published "
-     "algorithm (read-depth filter -c = DR+DV as in the original); run_info.log added; "
+     "algorithm (read-depth filter -c = DR+DV as in the original); evaluation genomes other than the "
+     "reference may lack an amplicon (strict set also reported); run_info.log added; "
      "simulated test dataset; Ubuntu and macOS supported."),
     ("legacy", "2026-02-07", "T. NETSU",
      "Last revision of the original scripts (kept in legacy/; not maintained)."),

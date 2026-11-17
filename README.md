@@ -15,7 +15,7 @@ diploid organism for which a reference genome and long reads are available.
 | 1. Mapping | minimap2, SAMtools | reads are mapped (`-x map-hifi`); only primary alignments with MAPQ ≥ `-q` and without supplementary/split alignments are kept, so that primers are not designed in repeats |
 | 2. Indel detection | Sniffles2 | insertions and deletions of `-s`–`-l` bp at loci covered by ≥ `-c` reads (FILTER = PASS) are selected; `--ref-longer-only` keeps only indels at which the reference carries the longer allele |
 | 3. Primer design | Primer3 | a reference segment of `-a` bp centred on each indel is given to Primer3; the pair of rank `-d` is adopted if each primer has a G or C within its five 3′-terminal nucleotides |
-| 4. Evaluation | MFEprimer 3 | each pair is checked against the reference and the evaluation genomes (`-e`): no hairpin or primer dimer, exactly one amplicon in every genome; each genome is assigned to the longer (A) or shorter (B) allele from its predicted amplicon size, and pairs are rejected if genomes with the same allele differ by > `-b` bp |
+| 4. Evaluation | MFEprimer 3 | each pair is checked against the reference and the evaluation genomes (`-e`): no hairpin or primer dimer, exactly one amplicon in the reference and at most one in every other genome (a genome without an amplicon is shown as `-`); each genome is assigned to the longer (A) or shorter (B) allele from its predicted amplicon size, and pairs are rejected if genomes with the same allele differ by > `-b` bp. Markers amplified once in every genome are also written to a separate file (strict set) |
 
 ## Installation
 
@@ -50,7 +50,7 @@ bash test/run_test.sh
 
 This runs LINDA on the small simulated dataset in `test/data/` (a 600-kb diploid genome with 30 known indels and
 HiFi-like reads; see `test/data/README.md`) and checks the markers against the simulated indels (about 30 s).
-The expected output is in `test/expected/` (22 markers). `bash test/run_test.sh --new` simulates a new dataset.
+The expected output is in `test/expected/` (25 markers; 22 in the strict set). `bash test/run_test.sh --new` simulates a new dataset.
 
 ## Usage
 
@@ -90,7 +90,8 @@ Run `python3 linda.py -h` for all options.
 
 | File | Content |
 |---|---|
-| `<name>.markers.tsv` | candidate markers that passed all filters |
+| `<name>.markers.tsv` | candidate markers that passed all filters (columns `N_GENOMES_ABSENT` and `AMPLIFIED_IN_ALL` show whether every genome is predicted to amplify) |
+| `<name>.markers_all_genomes.tsv` | strict set: markers predicted to amplify exactly once in every evaluation genome |
 | `<name>.all_candidates.tsv` | every selected indel with its primer pair, MFEprimer results and `STATUS` (reason for rejection) |
 | `<name>.indels.tsv` | indels selected from the VCF |
 | `<name>.summary.json` | program versions, parameters, counts per status and run time (JSON) |

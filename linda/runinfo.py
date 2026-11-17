@@ -69,6 +69,7 @@ def write(path, a, start, end, status, versions, summary=None, error=None):
         for k, v in sorted(summary["status_counts"].items(), key=lambda x: -x[1]):
             L.append(f"  {k:24s}: {v}")
         L.append(f"Candidate markers (PASS) : {summary['n_markers']}")
+        L.append(f"  amplified in all genomes (strict): {summary.get('n_markers_amplified_in_all_genomes', '-')}")
     L += ["", "[Output files]"]
     if os.path.isdir(a.outdir):
         for fn in sorted(os.listdir(a.outdir)):

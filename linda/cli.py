@@ -139,18 +139,20 @@ def _run(a, state):
     indels, n_sv = select_indels(a, a.outdir, vcf)
     designed = design_primers(a, a.outdir, indels)
     evals = evaluate(a, a.outdir, designed, genomes)
-    counts, n_pass, fall, fpass = report(a, a.outdir, indels, designed, evals, genomes)
+    counts, n_pass, n_strict, fall, fpass = report(a, a.outdir, indels, designed, evals, genomes)
     el = time.time() - t0
     summary = {"program": {"name": "LINDA", "version": __version__, "date": __date__,
                            "authors": "Tatsumi NETSU and Hiroshi FUJII", "affiliation": "Shizuoka University"},
                "version": versions, "parameters": {k: v for k, v in vars(a).items()},
                "evaluation_genomes": genomes, "n_sv_records": n_sv, "n_indels_selected": len(indels),
-               "status_counts": counts, "n_markers": n_pass, "elapsed_seconds": round(el, 1)}
+               "status_counts": counts, "n_markers": n_pass, "n_markers_amplified_in_all_genomes": n_strict, "elapsed_seconds": round(el, 1)}
     with open(os.path.join(a.outdir, f"{a.name}.summary.json"), "w") as f:
         json.dump(summary, f, indent=2, default=str)
     state["summary"] = summary
     log.info("result: %s", ", ".join(f"{k} {v}" for k, v in sorted(counts.items(), key=lambda x: -x[1])))
-    log.info("done: %d candidate markers -> %s (all candidates: %s); %.1f min", n_pass, fpass, fall, el / 60)
+    log.info("done: %d candidate markers -> %s; %d of them amplified in all genomes -> %s; "
+             "all candidates: %s; %.1f min", n_pass, fpass, n_strict,
+             fpass.replace(".markers.tsv", ".markers_all_genomes.tsv"), fall, el / 60)
 
 
 if __name__ == "__main__":

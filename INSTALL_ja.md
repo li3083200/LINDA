@@ -64,7 +64,7 @@ cd ~/tools/LINDA
 bash test/run_test.sh
 ```
 最後に `TEST PASSED` と出れば準備完了（30秒程度）。
-同梱のテストデータ（`test/data/`、作り込んだ小さなゲノムとHiFi風リード）を使う。正解の出力は `test/expected/`（22マーカー）。
+同梱のテストデータ（`test/data/`、作り込んだ小さなゲノムとHiFi風リード）を使う。正解の出力は `test/expected/`（25マーカー、うち全ゲノムで増幅22）。
 
 ## 手順8　入力ファイルを置く
 ```
@@ -97,7 +97,8 @@ python3 ~/tools/LINDA/linda.py \
 ## 手順10　結果を見る
 ```
 out_tosa/
-├── tosa.markers.tsv         合格したマーカー候補
+├── tosa.markers.tsv         合格したマーカー候補（ブンタン以外などで増幅なし「-」も含む）
+├── tosa.markers_all_genomes.tsv  そのうち、全評価ゲノムで1か所増幅するもの（厳しい基準）
 ├── tosa.all_candidates.tsv  全候補と不採用の理由（STATUS列）
 ├── tosa.indels.tsv          選んだインデル
 ├── tosa.summary.json        プログラムの版・条件・件数・実行時間（JSON）
@@ -108,7 +109,7 @@ out_tosa/
 ├── tosa.primer3.in/.out     Primer3の入出力
 └── mfeprimer/               MFEprimerの入出力
 ```
-STATUS：PASS（合格）、not_single_amplicon（どれかのゲノムで増幅が1か所でない）、hairpin_or_dimer、
+STATUS：PASS（合格）、not_single_amplicon（リファレンスで1か所でない、またはどれかのゲノムで2か所以上）、hairpin_or_dimer、
 no_GC_in_3prime_5nt（3′末端5塩基にG/Cがない）、size_differs_within_allele（同じアレルのゲノム間で3 bp超の差）、
 indel_too_long_for_template（700 bpにプライマーが置けない）
 
