@@ -13,7 +13,7 @@ diploid organism for which a reference genome and long reads are available.
 | Step | Program | What is done |
 |---|---|---|
 | 1. Mapping | minimap2, SAMtools | reads are mapped (`-x map-hifi`); only primary alignments with MAPQ ≥ `-q` and without supplementary/split alignments are kept, so that primers are not designed in repeats |
-| 2. Indel detection | Sniffles2 | insertions and deletions of `-s`–`-l` bp supported by ≥ `-c` reads (FILTER = PASS) are selected; `--ref-longer-only` keeps only indels at which the reference carries the longer allele |
+| 2. Indel detection | Sniffles2 | insertions and deletions of `-s`–`-l` bp at loci covered by ≥ `-c` reads (FILTER = PASS) are selected; `--ref-longer-only` keeps only indels at which the reference carries the longer allele |
 | 3. Primer design | Primer3 | a reference segment of `-a` bp centred on each indel is given to Primer3; the pair of rank `-d` is adopted if each primer has a G or C within its five 3′-terminal nucleotides |
 | 4. Evaluation | MFEprimer 3 | each pair is checked against the reference and the evaluation genomes (`-e`): no hairpin or primer dimer, exactly one amplicon in every genome; each genome is assigned to the longer (A) or shorter (B) allele from its predicted amplicon size, and pairs are rejected if genomes with the same allele differ by > `-b` bp |
 
@@ -73,7 +73,8 @@ when the command is rerun with the same output directory (`--force` to redo).
 | `-x/--preset` | map-hifi | minimap2 preset |
 | `-q/--min-mapq` | 60 | minimum mapping quality |
 | `-s/--min-len`, `-l/--max-len` | 150, 350 | indel length range (bp) |
-| `-c/--min-support` | 5 | minimum number of supporting reads |
+| `-c/--min-depth` | 5 | minimum read depth at the indel (reference- plus variant-supporting reads) |
+| `--min-support` | 0 | minimum number of variant-supporting reads (in addition to Sniffles' own threshold) |
 | `--ref-longer-only` | off | only indels at which the reference carries the longer allele |
 | `-a/--template-len` | 700 | reference segment given to Primer3 (bp) |
 | `--margin` | 10 | minimum distance between a primer and the indel (bp) |
@@ -97,7 +98,7 @@ Run `python3 linda.py -h` for all options.
 | `<name>.sorted.bam`, `<name>.sniffles.vcf` | intermediate files |
 | `<name>.log` | log |
 
-Columns of `markers.tsv`: Sniffles2 fields (`SV_ID`, `CHROM`, `POS`, `SVTYPE`, `SVLEN`, `FILTER`, `SUPPORT`,
+Columns of `markers.tsv`: Sniffles2 fields (`SV_ID`, `CHROM`, `POS`, `SVTYPE`, `SVLEN`, `FILTER`, `SUPPORT`, `DEPTH`,
 `GT`, `DR`, `DV`); `REF_ALLELE` (whether the reference carries the longer or shorter allele); primers and their
 positions (`F_PRIMER`, `R_PRIMER`, `F_START`, `R_END`, 1-based), Tm; `REF_AMPLICON`, the predicted sizes of the
 longer (`PRED_A`) and shorter (`PRED_B`) alleles; for each evaluation genome the predicted amplicon size and allele

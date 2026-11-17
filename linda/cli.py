@@ -44,7 +44,10 @@ def build_parser():
     s = p.add_argument_group("indel selection")
     s.add_argument("-s", "--min-len", type=int, default=150, help="minimum indel length (bp)")
     s.add_argument("-l", "--max-len", type=int, default=350, help="maximum indel length (bp)")
-    s.add_argument("-c", "--min-support", type=int, default=5, help="minimum number of supporting reads")
+    s.add_argument("-c", "--min-depth", type=int, default=5,
+                   help="minimum read depth at the indel (reference- plus variant-supporting reads, Sniffles DR+DV)")
+    s.add_argument("--min-support", type=int, default=0,
+                   help="minimum number of reads supporting the indel (Sniffles SUPPORT), in addition to Sniffles' own threshold")
     s.add_argument("--ref-longer-only", action="store_true",
                    help="use only indels at which the reference carries the longer allele (deletions in the reads)")
     s.add_argument("--include-nonpass", action="store_true", help="also use Sniffles2 calls whose FILTER is not PASS")

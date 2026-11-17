@@ -49,7 +49,7 @@ def report(a, out, indels, designed, evals, genomes):
         rows.append(r)
         if status == "PASS":
             passed.append(r)
-    base = ["SV_ID", "CHROM", "POS", "SVTYPE", "SVLEN", "FILTER", "SUPPORT", "GT", "DR", "DV", "REF_ALLELE",
+    base = ["SV_ID", "CHROM", "POS", "SVTYPE", "SVLEN", "FILTER", "SUPPORT", "DEPTH", "GT", "DR", "DV", "REF_ALLELE",
             "F_PRIMER", "R_PRIMER", "F_START", "R_END", "F_TM", "R_TM", "REF_AMPLICON", "PRED_A", "PRED_B"]
     gcols = [f"{g}:{x}" for g in gnames for x in ("N_AMP", "SIZE", "ALLELE")]
     allcols = base + ["HAIRPINS", "DIMERS"] + gcols + ["STATUS"]
