@@ -113,6 +113,10 @@ STATUS：PASS（合格）、not_single_amplicon（リファレンスで1か所�
 no_GC_in_3prime_5nt（3′末端5塩基にG/Cがない）、size_differs_within_allele（同じアレルのゲノム間で3 bp超の差）、
 indel_too_long_for_template（700 bpにプライマーが置けない）
 
+## プログラムの中身の説明
+
+各ファイル・各段階の処理、変数、出力の列の意味は `docs/PROGRAM_GUIDE.md`（英日併記）にまとめてある。ソースコード（`linda/` の各ファイル）にも英語と日本語の注釈がある。
+
 ## プログラムの情報
 `python3 ~/tools/LINDA/linda.py --version` で、作者・版・日付・連絡先・版の履歴が表示される。
 

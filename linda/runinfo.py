@@ -1,15 +1,23 @@
-"""Write <outdir>/run_info.log: a plain-text record of one LINDA run
+"""Write <outdir>/<YYYYMMDD_HHMMSS>_run_info.log: a plain-text record of one LINDA run
 (program information, computer, software versions, command, parameters,
-input and output files, result and run time). Works on Linux and macOS."""
+input and output files, result and run time). Works on Linux and macOS.
+
+実行1回分の記録 <outdir>/<日時>_run_info.log を書く（プログラム情報、計算機、ソフトウェアの版、
+コマンド、全パラメーター、入出力ファイル、結果、実行時間）。Linux と macOS で動く。
+The file is written even when the run fails (status FAILED and the error message).
+実行が失敗しても書く（状態 FAILED とエラーの内容）。研究ノートに添付できる形式。
+"""
 import datetime, getpass, os, platform, shutil, sys
 from . import __version__, __date__, about, HISTORY
 
+# external programs and the commands that print their versions / 外部プログラムと版を表示するコマンド
 TOOLS = [("minimap2", "minimap2 --version"), ("samtools", "samtools --version"),
          ("sniffles", "sniffles --version"), ("primer3_core", "primer3_core --about"),
          ("mfeprimer", "mfeprimer version")]
 
 
 def _mem_gb():
+    """Physical memory in GB ('?' if unknown). / 物理メモリ（GB）。"""
     try:
         return round(os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 1024 ** 3, 1)
     except (ValueError, OSError, AttributeError):
@@ -17,6 +25,7 @@ def _mem_gb():
 
 
 def _file_line(path):
+    """'absolute path (size, modification time)' of a file. / ファイルの絶対パス、サイズ、更新日時。"""
     try:
         st = os.stat(path)
         mt = datetime.datetime.fromtimestamp(st.st_mtime).strftime("%Y-%m-%d %H:%M")
@@ -26,6 +35,16 @@ def _file_line(path):
 
 
 def write(path, a, start, end, status, versions, summary=None, error=None):
+    """Write the run record. / 実行記録を書く。
+
+    path     : output file / 出力ファイル
+    a        : options / オプション
+    start, end : start and end time (datetime) / 開始・終了時刻
+    status   : COMPLETED or FAILED / 状態
+    versions : {program: version} / 各プログラムの版
+    summary  : contents of summary.json (None if the run failed early) / 結果の要約
+    error    : error message, if any / エラーの内容
+    """
     from .util import tool_version
     el = (end - start).total_seconds()
     L = ["=" * 78, about(), "=" * 78, ""]

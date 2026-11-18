@@ -9,12 +9,19 @@ A second 'cultivar' genome is created for primer evaluation.
 
 Outputs (in the output directory):
   ref.fa, sample.hap1.fa, cultivar2.fa, reads.fq.gz, truth.tsv
+
+LINDA の動作確認用の小さな模擬データを作る。ランダムな「リファレンス」（3染色体）と、
+既知の挿入・欠失（150–350 bp）、SNP、重複領域（特異性の判定を試すため）をもつ二倍体の
+「試料」を作り、その2つのハプロタイプから HiFi 相当のリード（10–20 kb、誤り0.1%）を作る。
+評価用に2つ目の「品種」ゲノムも作る。truth.tsv は正解のインデルの一覧。
 """
 import argparse, gzip, os, random
 
+# random sequence of length n / 長さ n のランダム配列
 def rnd(n, r): return "".join(r.choice("ACGT") for _ in range(n))
 
 def mutate_snps(seq, rate, r):
+    """Introduce SNPs at the given rate. / 指定した頻度で SNP を入れる。"""
     s = list(seq)
     for i in range(len(s)):
         if r.random() < rate:
@@ -22,7 +29,8 @@ def mutate_snps(seq, rate, r):
     return "".join(s)
 
 def apply(seq, events):
-    """events: list of (pos, type, length, insseq); applied right to left."""
+    """events: list of (pos, type, length, insseq); applied right to left.
+    挿入・欠失を右から順に配列に加える。"""
     for pos, t, L, ins in sorted(events, reverse=True):
         seq = seq[:pos] + seq[pos + L:] if t == "DEL" else seq[:pos] + ins + seq[pos:]
     return seq

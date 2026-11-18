@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Download the MFEprimer 3.2.7 binary into ./bin (Linux x86-64 or macOS).
+# MFEprimer 3.2.7 の実行ファイルを ./bin にダウンロードする（Linux x86-64 または macOS）。
+# Apple silicon では Intel 版を Rosetta 2 で動かす。終わったら ./bin を PATH に加える。
 set -euo pipefail
 v=3.2.7
 case "$(uname -s)-$(uname -m)" in

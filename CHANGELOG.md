@@ -12,6 +12,8 @@ algorithm described in Netsu et al. (submitted):
 - MFEprimer evaluation against several genomes in one run: no hairpin or dimer, exactly one amplicon in the reference
   and no more than one in each other genome (genomes without an amplicon are reported; pairs amplified in all genomes
   are also written separately), allele assignment from the predicted sizes and the same-allele size filter (`-b`);
+- source code comments and `docs/PROGRAM_GUIDE.md` in English and Japanese (what each module, step and
+  variable does);
 - program information (authors, version, date, contact, version history) in `linda/__init__.py`, shown by `--version`,
   at the start of each run and in `run_info.log`;
 - `<YYYYMMDD_HHMMSS>_run_info.log`: a plain-text record of each run (status, times, computer, software versions, parameters, inputs, outputs);

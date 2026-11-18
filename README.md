@@ -86,6 +86,10 @@ when the command is rerun with the same output directory (`--force` to redo).
 
 Run `python3 linda.py -h` for all options.
 
+What each file, step, variable and output column means is explained in English and Japanese in
+[docs/PROGRAM_GUIDE.md](docs/PROGRAM_GUIDE.md) and in the comments of the source code
+（各ファイル・段階・変数・出力列の説明は、英日併記で docs/PROGRAM_GUIDE.md とソースコードの注釈にある）.
+
 ## Output
 
 | File | Content |
