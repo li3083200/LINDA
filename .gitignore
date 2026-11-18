@@ -3,6 +3,7 @@ __pycache__/
 bin/
 test/test_data/
 test/test_out/
+test/test_out_list/
 *.egg-info/
 .DS_Store
 # index files created by samtools / MFEprimer next to FASTA files

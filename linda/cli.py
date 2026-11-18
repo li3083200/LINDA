@@ -55,7 +55,9 @@ def build_parser():
     d.add_argument("-a", "--template-len", type=int, default=700,
                    help="length of the reference segment, centred on the indel, given to Primer3 (bp)")
     d.add_argument("--margin", type=int, default=10, help="minimum distance between a primer and the indel (bp)")
-    d.add_argument("-n", "--primer-len", default="20-30", help="primer length: N or MIN-MAX (nt)")
+    d.add_argument("-n", "--primer-len", default="20-30",
+                   help="primer length (nt): N, MIN-MAX, or a list N1,N2,... (one Primer3 run per length; "
+                        "forward and reverse primers of equal length; the first length giving a pair is adopted)")
     d.add_argument("-d", "--primer-rank", type=int, default=1, choices=range(1, 6), help="rank of the Primer3 pair to adopt")
     d.add_argument("--no-gc-clamp", dest="gc_clamp", action="store_false",
                    help="do not require a G or C within the five 3'-terminal nucleotides of each primer")
@@ -79,6 +81,11 @@ def main(argv=None):
         sys.exit("ERROR: give --reads, --bam or --vcf")
     if a.min_len > a.max_len:
         sys.exit("ERROR: --min-len is larger than --max-len")
+    try:
+        from .design import length_settings
+        length_settings(a.primer_len)
+    except ValueError:
+        sys.exit(f"ERROR: invalid --primer-len '{a.primer_len}' (use N, MIN-MAX or N1,N2,...)")
     os.makedirs(a.outdir, exist_ok=True)
     setup_logging(os.path.join(a.outdir, f"{a.name}.log"), a.verbose)
     start = datetime.datetime.now()

@@ -8,11 +8,30 @@ COLS = ["SV_ID", "TEMPLATE_START", "TEMPLATE_END", "F_PRIMER", "R_PRIMER", "F_ST
 
 
 def parse_lengths(s):
-    v = [int(x) for x in str(s).replace(",", "-").split("-") if x.strip()]
+    """Return (min, opt, max) for a single length "N" or a range "MIN-MAX"."""
+    v = [int(x) for x in str(s).split("-") if x.strip()]
     if len(v) == 1:
         return v[0], v[0], v[0]
     lo, hi = min(v), max(v)
     return lo, (lo + hi) // 2, hi
+
+
+def length_settings(s):
+    """Primer-length settings for option -n.
+
+    "N" or "MIN-MAX": one Primer3 run per template with that size range.
+    "N1,N2,...": a list of lengths; Primer3 is run once per length with
+    min = opt = max = N, so that the forward and reverse primers of a pair have
+    the same length. For each indel, the first length in the list that gives a
+    pair passing the 3' GC check is adopted.
+    """
+    s = str(s).strip()
+    if "," in s:
+        v = [int(x) for x in s.split(",") if x.strip()]
+        if not v or any(x <= 0 for x in v):
+            raise ValueError(f"invalid primer length list: {s}")
+        return [(x, x, x) for x in v]
+    return [parse_lengths(s)]
 
 
 def gc_clamp_ok(p, n=5):
@@ -23,7 +42,9 @@ def design_primers(a, out, indels):
     tsv = os.path.join(out, f"{a.name}.primers.tsv")
     p3in = os.path.join(out, f"{a.name}.primer3.in")
     p3out = os.path.join(out, f"{a.name}.primer3.out")
-    pmin, popt, pmax = parse_lengths(a.primer_len)
+    settings = length_settings(a.primer_len)
+    pmin = min(x[0] for x in settings); pmax = max(x[2] for x in settings)
+    multi = len(settings) > 1
     fa = Fasta(a.reference)
     half = a.template_len // 2
     meta, rows = {}, []
@@ -42,28 +63,38 @@ def design_primers(a, out, indels):
             tmpl = fa.fetch(r["CHROM"], ts, te)
             tgt_s = s0 - a.margin - ts
             tgt_l = span + 2 * a.margin if span > 0 else 2 * a.margin
-            pmin_size = tgt_l + 2 * pmin
             meta[r["SV_ID"]] = (ts, te, r)
-            f.write(f"SEQUENCE_ID={r['SV_ID']}\nSEQUENCE_TEMPLATE={tmpl}\nSEQUENCE_TARGET={tgt_s},{tgt_l}\n"
-                    f"PRIMER_TASK=generic\nPRIMER_PICK_LEFT_PRIMER=1\nPRIMER_PICK_INTERNAL_OLIGO=0\n"
-                    f"PRIMER_PICK_RIGHT_PRIMER=1\nPRIMER_MIN_SIZE={pmin}\nPRIMER_OPT_SIZE={popt}\n"
-                    f"PRIMER_MAX_SIZE={pmax}\nPRIMER_PRODUCT_SIZE_RANGE={pmin_size}-{a.template_len}\n"
-                    f"PRIMER_NUM_RETURN={max(5, a.primer_rank)}\nPRIMER_EXPLAIN_FLAG=1\n=\n")
+            for i, (lmin, lopt, lmax) in enumerate(settings):
+                sid = f"{r['SV_ID']}@L{i}" if multi else r["SV_ID"]
+                f.write(f"SEQUENCE_ID={sid}\nSEQUENCE_TEMPLATE={tmpl}\nSEQUENCE_TARGET={tgt_s},{tgt_l}\n"
+                        f"PRIMER_TASK=generic\nPRIMER_PICK_LEFT_PRIMER=1\nPRIMER_PICK_INTERNAL_OLIGO=0\n"
+                        f"PRIMER_PICK_RIGHT_PRIMER=1\nPRIMER_MIN_SIZE={lmin}\nPRIMER_OPT_SIZE={lopt}\n"
+                        f"PRIMER_MAX_SIZE={lmax}\nPRIMER_PRODUCT_SIZE_RANGE={tgt_l + 2 * lmin}-{a.template_len}\n"
+                        f"PRIMER_NUM_RETURN={max(5, a.primer_rank)}\nPRIMER_EXPLAIN_FLAG=1\n=\n")
     if True:  # Primer3 is fast; always rerun so that changed options take effect
-        log.info("design: Primer3 on %d templates (%d bp, primers %d-%d nt)", len(meta), a.template_len, pmin, pmax)
+        if multi:
+            log.info("design: Primer3 on %d templates (%d bp) for each primer length %s nt (equal-length pairs)",
+                     len(meta), a.template_len, ",".join(str(x[0]) for x in settings))
+        else:
+            log.info("design: Primer3 on %d templates (%d bp, primers %d-%d nt)", len(meta), a.template_len, pmin, pmax)
         run(f"primer3_core --output='{p3out}' '{p3in}'")
     k = a.primer_rank - 1
-    rec = {}
+    rec, cand = {}, {}
     with open(p3out) as f:
         for line in f:
             line = line.rstrip("\n")
             if line == "=":
-                sid = rec.get("SEQUENCE_ID")
-                if sid in meta:
-                    rows.append(_pair(rec, k, meta[sid], a))
+                sid = rec.get("SEQUENCE_ID", "")
+                base, _, li = sid.partition("@L")
+                if base in meta:
+                    cand.setdefault(base, []).append((int(li) if li else 0, _pair(rec, k, meta[base], a)))
                 rec = {}
             elif "=" in line:
                 key, v = line.split("=", 1); rec[key] = v
+    for sid in meta:  # keep the input order; with a length list, adopt the first length that passes
+        c = [p for _, p in sorted(cand.get(sid, []), key=lambda t: t[0])]
+        if c:
+            rows.append(next((p for p in c if p["DESIGN_STATUS"] == "ok"), c[0]))
     ok = sum(1 for r in rows if r["DESIGN_STATUS"] == "ok")
     with open(tsv, "w", newline="") as f:
         w = csv.DictWriter(f, COLS, delimiter="\t", extrasaction="ignore"); w.writeheader(); w.writerows(rows)

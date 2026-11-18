@@ -78,7 +78,7 @@ when the command is rerun with the same output directory (`--force` to redo).
 | `--ref-longer-only` | off | only indels at which the reference carries the longer allele |
 | `-a/--template-len` | 700 | reference segment given to Primer3 (bp) |
 | `--margin` | 10 | minimum distance between a primer and the indel (bp) |
-| `-n/--primer-len` | 20-30 | primer length, `N` or `MIN-MAX` (nt) |
+| `-n/--primer-len` | 20-30 | primer length (nt): `N`, `MIN-MAX`, or a list `N1,N2,...` (equal-length forward and reverse primers; Primer3 is run for each length and the first length that gives a pair passing the 3′ G/C check is adopted) |
 | `-d/--primer-rank` | 1 | rank (1–5) of the Primer3 pair adopted |
 | `--no-gc-clamp` | – | do not require G/C in the five 3′-terminal nucleotides |
 | `-b/--max-size-diff` | 3 | maximum amplicon size difference among genomes with the same allele (bp) |
