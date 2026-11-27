@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (2026-11-17)
+## 1.0.0 (2026-11-30)
 First public release. The pipeline was reimplemented as a Python package (`linda/`) following the
 algorithm described in Netsu et al. (submitted):
 - minimap2 mapping with MAPQ and unique-alignment filtering (no secondary, supplementary or split reads);
