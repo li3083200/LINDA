@@ -2,8 +2,8 @@
 
 LINDA designs PCR primer pairs for **large insertion/deletion (indel) markers** from high-fidelity long reads
 (e.g., PacBio HiFi). It maps the reads to a reference genome, calls indels of a chosen size range, designs a
-primer pair flanking each indel, and keeps only primer pairs that are predicted to amplify **a single locus in
-every evaluation genome**. The resulting markers can be genotyped by PCR and agarose gel electrophoresis alone.
+primer pair flanking each indel, and keeps only primer pairs that are predicted to amplify **exactly one locus in
+the reference genome and at most one locus in each evaluation genome**. The resulting markers can be genotyped by PCR and agarose gel electrophoresis alone.
 
 LINDA was developed for cultivar identification in citrus (pummelo, *Citrus maxima*) and can be applied to any
 diploid organism for which a reference genome and long reads are available.
