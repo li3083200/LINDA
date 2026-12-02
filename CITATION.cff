@@ -5,6 +5,14 @@ type: software
 license: MIT
 repository-code: "https://github.com/li3083200/LINDA"
 version: "1.0.0"
+doi: "10.5281/zenodo.24734325"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24734325"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.24734326"
+    description: "Version 1.0.0"
 date-released: "2026-12-02"
 authors:
   - family-names: Netsu

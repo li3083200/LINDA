@@ -31,7 +31,7 @@ __email__ = "linda.20250603@gmail.com"       # GitHub-registered address of the 
 __maintainer__ = "Hiroshi FUJII"
 __license__ = "MIT"
 __url__ = "https://github.com/li3083200/LINDA"
-__doi__ = ""                                  # Zenodo DOI of this version, when issued / この版の Zenodo DOI（発行後に記入）
+__doi__ = "10.5281/zenodo.24734326"          # Zenodo DOI of this version, when issued / この版の Zenodo DOI（発行後に記入）
 __citation__ = ("Netsu, T. et al. LINDA (Large INDel Analyzer): a program for designing PCR-based "
                 "large insertion/deletion markers from high-fidelity long reads. "
                 "The Horticulture Journal (in preparation).")

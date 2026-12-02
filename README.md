@@ -1,5 +1,7 @@
 # LINDA (Large INDel Analyzer)
 
+[![DOI](https://zenodo.org/badge/github/1203408879.svg)](https://doi.org/10.5281/zenodo.24734325)
+
 LINDA designs PCR primer pairs for **large insertion/deletion (indel) markers** from high-fidelity long reads
 (e.g., PacBio HiFi). It maps the reads to a reference genome, calls indels of a chosen size range, designs a
 primer pair flanking each indel, and keeps only primer pairs that are predicted to amplify **exactly one locus in
@@ -118,7 +120,7 @@ A size difference of ≥ 100 bp is easy to resolve on a 2% agarose gel.
 
 Netsu, T., T. Watanabe, T. Horiike, K. Shirasawa, S. Isobe, T. Shimada and H. Fujii. LINDA (Large INDel Analyzer):
 a program for designing PCR-based large insertion/deletion markers from high-fidelity long reads.
-*The Horticulture Journal* (in preparation). Software DOI: see the Zenodo badge / `CITATION.cff`.
+*The Horticulture Journal* (in preparation). Software: LINDA v1.0.0, Zenodo, https://doi.org/10.5281/zenodo.24734326 (all versions: https://doi.org/10.5281/zenodo.24734325).
 
 Please also cite minimap2, SAMtools, Sniffles2, Primer3 and MFEprimer.
 
