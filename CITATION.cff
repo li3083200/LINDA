@@ -21,6 +21,7 @@ authors:
   - family-names: Fujii
     given-names: Hiroshi
     affiliation: "Shizuoka University"
+    orcid: "https://orcid.org/0000-0001-7505-3586"
     email: linda.20250603@gmail.com
 preferred-citation:
   type: article
@@ -42,3 +43,4 @@ preferred-citation:
       given-names: Takehiko
     - family-names: Fujii
       given-names: Hiroshi
+      orcid: "https://orcid.org/0000-0001-7505-3586"
