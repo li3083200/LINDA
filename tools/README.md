@@ -1,6 +1,6 @@
 # Evaluation scripts / 評価用スクリプト
 
-Scripts used in the evaluations of the LINDA paper (Netsu et al., Hort. J., submitted).
+Scripts used in the evaluations of the LINDA paper (Netsu et al., Hort. J., in preparation).
 They do not change LINDA itself. / LINDA 本体は変更しない。
 
 | Script | What it does |

@@ -118,7 +118,7 @@ A size difference of ≥ 100 bp is easy to resolve on a 2% agarose gel.
 
 Netsu, T., T. Watanabe, T. Horiike, K. Shirasawa, S. Isobe, T. Shimada and H. Fujii. LINDA (Large INDel Analyzer):
 a program for designing PCR-based large insertion/deletion markers from high-fidelity long reads.
-*The Horticulture Journal* (submitted). Software DOI: see the Zenodo badge / `CITATION.cff`.
+*The Horticulture Journal* (in preparation). Software DOI: see the Zenodo badge / `CITATION.cff`.
 
 Please also cite minimap2, SAMtools, Sniffles2, Primer3 and MFEprimer.
 

@@ -5,7 +5,7 @@ type: software
 license: MIT
 repository-code: "https://github.com/li3083200/LINDA"
 version: "1.0.0"
-date-released: "2026-11-30"
+date-released: "2026-12-02"
 authors:
   - family-names: Netsu
     given-names: Tatsumi
@@ -18,7 +18,7 @@ preferred-citation:
   type: article
   title: "LINDA (Large INDel Analyzer): A Program for Designing PCR-based Large Insertion/Deletion Markers from High-fidelity Long Reads"
   journal: "The Horticulture Journal"
-  status: submitted
+  status: in-preparation
   authors:
     - family-names: Netsu
       given-names: Tatsumi

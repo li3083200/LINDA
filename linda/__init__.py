@@ -23,7 +23,7 @@ Package layout / パッケージの構成:
 
 __program__ = "LINDA (Large INDel Analyzer)"   # program name / プログラム名
 __version__ = "1.0.0"                        # version / 版
-__date__ = "2026-11-30"                      # date of this version: set to the public release date on GitHub / この版の日付（GitHub 公開日にする）
+__date__ = "2026-12-02"                      # date of this version: set to the public release date on GitHub / この版の日付（GitHub 公開日にする）
 __created__ = "2022"                          # first version written / 最初の版を書いた年
 __author__ = "Tatsumi NETSU and Hiroshi FUJII"   # software authors / ソフトウェアの作者
 __affiliation__ = "Shizuoka University, Japan"
@@ -34,12 +34,12 @@ __url__ = "https://github.com/li3083200/LINDA"
 __doi__ = ""                                  # Zenodo DOI of this version, when issued / この版の Zenodo DOI（発行後に記入）
 __citation__ = ("Netsu, T. et al. LINDA (Large INDel Analyzer): a program for designing PCR-based "
                 "large insertion/deletion markers from high-fidelity long reads. "
-                "The Horticulture Journal (submitted).")
+                "The Horticulture Journal (in preparation).")
 
 # Version history (newest first): (version, date, author(s), changes)
 # 版の履歴（新しい順）：（版, 日付, 作者, 変更点）
 HISTORY = [
-    ("1.0.0", "2026-11-30", "T. NETSU, H. FUJII",
+    ("1.0.0", "2026-12-02", "T. NETSU, H. FUJII",
      "First public release. Pipeline reimplemented as a Python package following the published "
      "algorithm (read-depth filter -c = DR+DV as in the original); evaluation genomes other than the "
      "reference may lack an amplicon (strict set also reported); --ref-longer-only and primer-length lists "

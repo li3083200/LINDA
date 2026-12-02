@@ -1,8 +1,8 @@
 # Changelog
 
-## 1.0.0 (2026-11-30)
+## 1.0.0 (2026-12-02)
 First public release. The pipeline was reimplemented as a Python package (`linda/`) following the
-algorithm described in Netsu et al. (submitted):
+algorithm described in Netsu et al. (in preparation):
 - minimap2 mapping with MAPQ and unique-alignment filtering (no secondary, supplementary or split reads);
 - Sniffles2 calling with the reference sequence; INS/DEL selection by length, read support and FILTER;
   `--ref-longer-only` keeps only indels at which the reference carries the longer allele;
